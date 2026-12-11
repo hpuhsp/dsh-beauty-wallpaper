@@ -1,6 +1,15 @@
 # 窗景 / Window scenery
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![DSH plugin](https://img.shields.io/badge/DSH-plugin-4f46e5.svg)](https://github.com/deepseek-ai)
+
+> 给 DeepSeek Harness 的主会话窗口换一张背景图：四套内置动态场景，或你自己的图片 / 动图 GIF。
+
 为 [DeepSeek Harness](https://github.com/deepseek-ai) Web 界面提供**只在主会话区**显示的窗口壁纸：四套内置动态场景，或你自己的图片 / 动图 GIF；一条滑杆控制界面压在壁纸上的罩层浓度。
+
+零依赖、纯前端、不上传任何图片：素材只存在本机 IndexedDB 里。
+
+**Window scenery** puts a wallpaper behind the DSH session window only — four built-in animated scenes plus your own images or GIFs, with a single veil control. Zero dependencies, no uploads: pictures stay in this browser.
 
 ![壁纸示意](docs/preview.svg)
 
@@ -21,7 +30,7 @@
 
 包名 `dsh-beauty-wallpaper`，支持三种安装方式。
 
-**npm registry**
+**npm registry**（发布后）
 
 ```bash
 dsh plugin install dsh-beauty-wallpaper
@@ -82,6 +91,18 @@ icon.svg              插件列表图标
 docs/DETAIL.md        插件详情页图片说明
 docs/preview.svg      详情页示意图
 ```
+
+## English
+
+**Window scenery** (`dsh-beauty-wallpaper`) is a wallpaper plugin for the DeepSeek Harness Web GUI. It paints an image behind the **main session column only** — the sidebar keeps its own opaque surface — and lets you choose between four built-in animated SVG scenes or import your own JPG/PNG/WebP/animated GIF. One "show veil" switch and its 0–100% slider decide how much interface covers the picture. Imported pictures live in IndexedDB on your machine and are never uploaded. The same settings page has a one-click uninstall that removes the bundle and deletes those pictures.
+
+Install: `dsh plugin install git@github.com:hpuhsp/dsh-beauty-wallpaper.git`, then open **Settings → Wallpaper**.
+
+Limits: no bundled third-party imagery; no video or Live2D backgrounds (DSH exposes no video background layer), so animated GIF/WebP is the only truly animated form that can sit behind the window.
+
+## 关键词
+
+`dsh` · `dsh-plugin` · `deepseek-harness` · `wallpaper` · `theme` · `background` · `gif` · `indexeddb`
 
 ## 许可证
 
