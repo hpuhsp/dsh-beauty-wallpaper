@@ -1,4 +1,4 @@
-# DSH 壁纸主题 / Beauty Wallpaper
+# 窗景 / Window scenery
 
 为 [DeepSeek Harness](https://github.com/deepseek-ai) Web 界面提供**只在主会话区**显示的窗口壁纸：四套内置动态场景，或你自己的图片 / 动图 GIF；一条滑杆控制界面压在壁纸上的罩层浓度。
 

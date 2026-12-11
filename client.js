@@ -1,5 +1,5 @@
 /**
- * Beauty wallpaper themes — browser half.
+ * Window scenery — browser half.
  *
  * Puts a picture behind the main session window only:
  *  - the picture is painted once on `body`, with the veil as its first layer;
@@ -233,7 +233,7 @@ window.__ModuleLoader__.load({
       'page.uninstallHint': '删除本插件和已保存的壁纸图片，立即恢复默认外观。',
       'page.uninstallConfirm': '再点一次确认卸载',
       'page.uninstalling': '正在卸载…',
-      'page.uninstallManual': '壁纸数据已清除。当前连接没有移除插件的权限，请在「设置 → 插件」中移除 Beauty wallpaper 完成卸载。',
+      'page.uninstallManual': '壁纸数据已清除。当前连接没有移除插件的权限，请在「设置 → 插件」中移除「窗景」完成卸载。',
       'page.uninstallFailed': '卸载失败，请在「设置 → 插件」中移除：',
     }
 
@@ -264,7 +264,7 @@ window.__ModuleLoader__.load({
       'page.uninstallHint': 'Removes this plugin and the saved wallpaper pictures, restoring the default look immediately.',
       'page.uninstallConfirm': 'Click again to uninstall',
       'page.uninstalling': 'Uninstalling\u2026',
-      'page.uninstallManual': 'Wallpaper data cleared. This connection cannot remove plugins; remove Beauty wallpaper in Settings > Plugins to finish.',
+      'page.uninstallManual': 'Wallpaper data cleared. This connection cannot remove plugins; remove Window scenery in Settings > Plugins to finish.',
       'page.uninstallFailed': 'Uninstall failed; remove it in Settings > Plugins: ',
     }
 
