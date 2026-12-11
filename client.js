@@ -36,6 +36,7 @@ window.__ModuleLoader__.load({
       { id: 'neon', accentLight: '#5b3ce0', accentDark: '#b39bff' },
       { id: 'breeze', accentLight: '#0f7d77', accentDark: '#5fe3d0' },
       { id: 'moon', accentLight: '#3f4fbf', accentDark: '#b9c4ff' },
+      { id: 'winter', accentLight: '#2f5f8f', accentDark: '#a8d0f0' },
     ]
 
     const ART = {
@@ -54,6 +55,10 @@ window.__ModuleLoader__.load({
       moon: {
         bg1: '#04081a', bg2: '#1d2c5c', glow: '#cfd9ff',
         accent: '#cfd8f5', deep: '#0a1128', line: '#0b1330',
+      },
+      winter: {
+        bg1: '#050e1c', bg2: '#33546f', glow: '#cfe0f2',
+        accent: '#dbe9f7', deep: '#0b1a2b', line: '#9fc0dd', snow: '#eef6fc',
       },
     }
 
@@ -174,6 +179,120 @@ window.__ModuleLoader__.load({
       ].join('')
     }
 
+    /* ---- winter: three depth layers of falling snow ------------------- */
+
+    /** Small deterministic PRNG so one scene always looks the same. */
+    function seededRandom(seed) {
+      let value = seed >>> 0
+      return () => {
+        value = (value * 1664525 + 1013904223) >>> 0
+        return value / 4294967296
+      }
+    }
+
+    /**
+     * One flake: a vertical fall loop with an independent horizontal sway so no
+     * two flakes trace the same path, plus a negative begin so the field is
+     * already populated on the first frame.
+     */
+    function snowflake(x, radius, opacity, duration, delay, sway, blurred) {
+      return '<g transform="translate(' + x.toFixed(1) + ' 0)"><g>'
+        + '<animateTransform attributeName="transform" type="translate" values="0 -80; 0 1160" dur="'
+        + duration.toFixed(1) + 's" begin="-' + delay.toFixed(1) + 's" repeatCount="indefinite"/>'
+        + '<g><animateTransform attributeName="transform" type="translate" values="0 0; ' + sway.toFixed(1)
+        + ' 0; 0 0; -' + sway.toFixed(1) + ' 0; 0 0" dur="' + (duration * 0.55).toFixed(1)
+        + 's" begin="-' + delay.toFixed(1) + 's" repeatCount="indefinite"/>'
+        + '<circle r="' + radius.toFixed(2) + '" fill="#ffffff" opacity="' + opacity.toFixed(2) + '"'
+        + (blurred ? ' filter="url(#snowBlur)"' : '') + '/>'
+        + '</g></g></g>'
+    }
+
+    function snowField(seed, count, radiusFrom, radiusTo, opacityFrom, opacityTo, durationFrom, durationTo, sway, blurred) {
+      const random = seededRandom(seed)
+      let markup = ''
+      for (let index = 0; index < count; index += 1) {
+        markup += snowflake(
+          random() * 1920,
+          radiusFrom + random() * (radiusTo - radiusFrom),
+          opacityFrom + random() * (opacityTo - opacityFrom),
+          durationFrom + random() * (durationTo - durationFrom),
+          random() * durationTo,
+          sway * (0.55 + random() * 0.9),
+          blurred,
+        )
+      }
+      return markup
+    }
+
+    function sceneWinter(a) {
+      const stars = [
+        twinkle(160, 130, 3.2, 0), twinkle(380, 220, 2.4, 1.1), twinkle(620, 90, 2.8, 2.3),
+        twinkle(840, 260, 2.2, 0.7), twinkle(1060, 140, 2.6, 1.7), twinkle(1240, 310, 2, 2.9),
+        twinkle(300, 360, 2, 2.1), twinkle(760, 400, 1.8, 0.9), twinkle(1760, 430, 2.2, 1.4),
+      ].join('')
+
+      let pines = ''
+      const random = seededRandom(2024)
+      for (let index = 0; index < 30; index += 1) {
+        const x = -30 + index * 66 + random() * 24
+        const height = 92 + random() * 76
+        const base = 812 - random() * 24
+        const tip = base - height
+        const capBase = tip + height * 0.42
+        pines += '<path d="M' + x.toFixed(0) + ' ' + base.toFixed(0) + ' L' + (x + 19).toFixed(0) + ' '
+          + tip.toFixed(0) + ' L' + (x + 38).toFixed(0) + ' ' + base.toFixed(0) + ' Z" fill="#0b1d2e"/>'
+        pines += '<path d="M' + (x + 19).toFixed(0) + ' ' + tip.toFixed(0) + ' L' + (x + 27).toFixed(0) + ' '
+          + capBase.toFixed(0) + ' L' + (x + 11).toFixed(0) + ' ' + capBase.toFixed(0) + ' Z" fill="'
+          + a.snow + '" opacity="0.5"/>'
+      }
+
+      const glints = [
+        '<rect x="180" y="884" width="220" height="3" rx="1.5" fill="#dfeefb" opacity="0.22"/>',
+        '<rect x="620" y="922" width="300" height="3" rx="1.5" fill="#dfeefb" opacity="0.16"/>',
+        '<rect x="1120" y="890" width="180" height="3" rx="1.5" fill="#dfeefb" opacity="0.2"/>',
+        '<rect x="1500" y="944" width="260" height="3" rx="1.5" fill="#dfeefb" opacity="0.14"/>',
+        '<ellipse cx="1470" cy="880" rx="70" ry="9" fill="#e9f3fc" opacity="0.18"/>',
+      ].join('')
+
+      const cabin = '<g transform="translate(1396 872)">'
+        + '<path d="M0 62 L0 120 L152 120 L152 62 Z" fill="#081624"/>'
+        + '<path d="M-16 64 L76 4 L168 64 Z" fill="#0b1c2c"/>'
+        + '<path d="M-16 64 L76 4 L168 64" fill="none" stroke="' + a.snow + '" stroke-width="8" opacity="0.85"/>'
+        + '<circle cx="42" cy="92" r="54" fill="url(#warmGlow)" opacity="0.5"/>'
+        + '<rect x="26" y="78" width="28" height="26" rx="2" fill="#ffcf8a"/>'
+        + '<rect x="86" y="78" width="26" height="26" rx="2" fill="#ffd79b" opacity="0.65"/>'
+        + '</g>'
+
+      return [
+        stars,
+        '<circle cx="1470" cy="196" r="180" fill="url(#glow)" opacity="0.8"/>',
+        '<circle cx="1470" cy="196" r="62" fill="#eaf3ff" opacity="0.95"/>',
+        '<circle cx="1448" cy="180" r="11" fill="#cddcec" opacity="0.5"/>',
+        '<circle cx="1490" cy="214" r="7" fill="#cddcec" opacity="0.4"/>',
+        '<path d="M0 726 L150 520 L286 636 L424 468 L566 664 L706 548 L846 706 L986 566 L1126 692 L1266 516 '
+          + 'L1406 672 L1546 594 L1706 704 L1836 616 L1920 686 L1920 1080 L0 1080 Z" fill="#122b46"/>',
+        '<path d="M0 726 L150 520 L286 636 L424 468 L566 664 L706 548 L846 706 L986 566 L1126 692 L1266 516 '
+          + 'L1406 672 L1546 594 L1706 704 L1836 616 L1920 686" fill="none" stroke="#dbe9f7" stroke-width="5" '
+          + 'opacity="0.5" stroke-linejoin="round"/>',
+        '<path d="M0 800 L210 690 L392 782 L560 700 L742 806 L940 726 L1120 812 L1300 742 L1920 806 '
+          + 'L1920 1080 L0 1080 Z" fill="#0d2033"/>',
+        '<path d="M0 800 L210 690 L392 782 L560 700 L742 806 L940 726 L1120 812 L1300 742 L1920 806" '
+          + 'fill="none" stroke="#cfe0f0" stroke-width="4" opacity="0.35" stroke-linejoin="round"/>',
+        '<rect x="0" y="806" width="1920" height="230" fill="url(#ice)"/>',
+        glints,
+        '<rect x="0" y="700" width="1920" height="230" fill="url(#haze)"/>',
+        pines,
+        '<path d="M0 986 C240 950 470 1006 706 980 C944 954 1180 1010 1420 984 C1620 962 1780 998 1920 980 '
+          + 'L1920 1080 L0 1080 Z" fill="#c9dcee" opacity="0.92"/>',
+        cabin,
+        '<path d="M0 1030 C250 1004 520 1048 760 1028 C1000 1008 1260 1052 1500 1030 C1700 1012 1830 1038 '
+          + '1920 1024 L1920 1080 L0 1080 Z" fill="#eef6fe"/>',
+        snowField(11, 44, 1, 2.1, 0.3, 0.58, 16, 27, 5, false),
+        snowField(29, 24, 1.9, 3.2, 0.45, 0.75, 10, 17, 11, false),
+        snowField(73, 12, 3.4, 5.6, 0.5, 0.88, 7, 12, 18, true),
+      ].join('')
+    }
+
     function buildScene(skinId) {
       const a = ART[skinId]
       if (!a) return ''
@@ -181,6 +300,7 @@ window.__ModuleLoader__.load({
       if (skinId === 'neon') scenery = sceneNeon(a)
       else if (skinId === 'breeze') scenery = sceneBreeze(a)
       else if (skinId === 'moon') scenery = sceneMoon(a)
+      else if (skinId === 'winter') scenery = sceneWinter(a)
       else scenery = sceneSakura(a)
       return '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">'
         + '<defs>'
@@ -188,6 +308,14 @@ window.__ModuleLoader__.load({
         + '<stop offset="0%" stop-color="' + a.bg1 + '"/><stop offset="100%" stop-color="' + a.bg2 + '"/></linearGradient>'
         + '<radialGradient id="glow"><stop offset="0%" stop-color="' + a.glow + '" stop-opacity="0.5"/>'
         + '<stop offset="100%" stop-color="' + a.glow + '" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0%" stop-color="#2f5477"/><stop offset="100%" stop-color="#0d2438"/></linearGradient>'
+        + '<radialGradient id="warmGlow"><stop offset="0%" stop-color="#ffcf8a" stop-opacity="0.85"/>'
+        + '<stop offset="100%" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe2f5" stop-opacity="0"/>'
+        + '<stop offset="100%" stop-color="#cfe2f5" stop-opacity="0.16"/></linearGradient>'
+        + '<filter id="snowBlur" x="-40%" y="-40%" width="180%" height="180%">'
+        + '<feGaussianBlur stdDeviation="1.3"/></filter>'
         + '</defs>'
         + '<rect width="1920" height="1080" fill="url(#sky)"/>'
         + scenery
@@ -229,6 +357,7 @@ window.__ModuleLoader__.load({
       'skins.neon': '霓虹夜色',
       'skins.breeze': '海风晨光',
       'skins.moon': '月下静夜',
+      'skins.winter': '冬雪松林',
       'page.uninstall': '一键卸载',
       'page.uninstallHint': '删除本插件和已保存的壁纸图片，立即恢复默认外观。',
       'page.uninstallConfirm': '再点一次确认卸载',
@@ -260,6 +389,7 @@ window.__ModuleLoader__.load({
       'skins.neon': 'Neon night',
       'skins.breeze': 'Sea breeze',
       'skins.moon': 'Moonlit hush',
+      'skins.winter': 'Winter pines',
       'page.uninstall': 'Uninstall',
       'page.uninstallHint': 'Removes this plugin and the saved wallpaper pictures, restoring the default look immediately.',
       'page.uninstallConfirm': 'Click again to uninstall',

@@ -3,24 +3,25 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![DSH plugin](https://img.shields.io/badge/DSH-plugin-4f46e5.svg)](https://github.com/deepseek-ai)
 
-> 给 DeepSeek Harness 的主会话窗口换一张背景图：四套内置动态场景，或你自己的图片 / 动图 GIF。
+> 给 DeepSeek Harness 的主会话窗口换一张背景图：五套内置动态场景，或你自己的图片 / 动图 GIF。
 
-为 [DeepSeek Harness](https://github.com/deepseek-ai) Web 界面提供**只在主会话区**显示的窗口壁纸：四套内置动态场景，或你自己的图片 / 动图 GIF；一条滑杆控制界面压在壁纸上的罩层浓度。
+为 [DeepSeek Harness](https://github.com/deepseek-ai) Web 界面提供**只在主会话区**显示的窗口壁纸：五套内置动态场景，或你自己的图片 / 动图 GIF；一条滑杆控制界面压在壁纸上的罩层浓度。
 
 零依赖、纯前端、不上传任何图片：素材只存在本机 IndexedDB 里。
 
-**Window scenery** puts a wallpaper behind the DSH session window only — four built-in animated scenes plus your own images or GIFs, with a single veil control. Zero dependencies, no uploads: pictures stay in this browser.
+**Window scenery** puts a wallpaper behind the DSH session window only — five built-in animated scenes plus your own images or GIFs, with a single veil control. Zero dependencies, no uploads: pictures stay in this browser.
 
 ![壁纸示意](docs/preview.svg)
 
 ## 功能
 
 - **主会话区壁纸**：图片铺在 `body` 上，外层 frame 底色被清掉，侧边栏保持自己的不透明底色 —— 壁纸只出现在会话区。
-- **四套内置动态场景**（纯风景、无人物，SMIL 动画、无限循环）：
+- **五套内置动态场景**（纯风景、无人物，SMIL 动画、无限循环）：
   - 樱吹雪 · 暮色樱枝与飘落花瓣
   - 霓虹夜色 · 双层城市天际线与脉冲霓虹
   - 海风晨光 · 日出光晕与层叠海浪
   - 月下静夜 · 满月、星子与山脊剪影
+  - 冬雪松林 · 暮色雪山、冰湖小屋与三层飘雪
 - **导入自己的图片**：JPG / PNG / WebP / **动图 GIF**，存进本机 IndexedDB，不上传；可单张删除。
 - **罩层控制**：「显示罩层」开关 + 0–100% 浓度滑杆，是唯一决定观感的控制项。
 - **一键卸载**：设置页底部「一键卸载」，点两次确认后清空壁纸数据并从 profile 移除插件；当前连接没有插件管理权限时不会误删图片。
@@ -70,6 +71,7 @@ npm publish
 - 壁纸是 `body` 的一层 `background-image`（`background-attachment: fixed`），罩层是它的上层 `linear-gradient`。
 - 外壳的 frame 默认用 `--dsw-specific-sidebar-fill` 画满整窗，因此插件用 `[class$="_frame"]` / `[class*="_frame "]` 清掉它的底色（类名由 CSS module 生成，后缀 `_frame` 稳定），并把 `--dsw-alias-bg-base` 置为透明。
 - 侧边栏不参与壁纸：它的 `--dsw-specific-sidebar-fill` 保持原值，因此仍是实心。
+- 冬季场景的雪分远 / 中 / 近三层：每片雪花有独立的落速、横向摆幅、尺寸与透明度，近景 12 片带轻微高斯模糊；`begin` 用负值，首帧就是满屏雪，不会从空屏开始。
 - 全部逻辑在 `client.js`（浏览器端），`index.js` 只是让 bundle 有一个可挂载的 Host 行。
 
 ## 限制
@@ -94,7 +96,7 @@ docs/preview.svg      详情页示意图
 
 ## English
 
-**Window scenery** (`dsh-beauty-wallpaper`) is a wallpaper plugin for the DeepSeek Harness Web GUI. It paints an image behind the **main session column only** — the sidebar keeps its own opaque surface — and lets you choose between four built-in animated SVG scenes or import your own JPG/PNG/WebP/animated GIF. One "show veil" switch and its 0–100% slider decide how much interface covers the picture. Imported pictures live in IndexedDB on your machine and are never uploaded. The same settings page has a one-click uninstall that removes the bundle and deletes those pictures.
+**Window scenery** (`dsh-beauty-wallpaper`) is a wallpaper plugin for the DeepSeek Harness Web GUI. It paints an image behind the **main session column only** — the sidebar keeps its own opaque surface — and lets you choose between five built-in animated SVG scenes or import your own JPG/PNG/WebP/animated GIF. One "show veil" switch and its 0–100% slider decide how much interface covers the picture. Imported pictures live in IndexedDB on your machine and are never uploaded. The same settings page has a one-click uninstall that removes the bundle and deletes those pictures.
 
 Install: `dsh plugin install git@github.com:hpuhsp/dsh-beauty-wallpaper.git`, then open **Settings → Wallpaper**.
 

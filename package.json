@@ -1,8 +1,8 @@
 {
   "name": "dsh-beauty-wallpaper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Puts a picture behind the main session window: four built-in animated scenes plus your own images or GIFs, with one veil control.",
+  "description": "Puts a picture behind the main session window: five built-in animated scenes plus your own images or GIFs, with one veil control.",
   "license": "MIT",
   "repository": {
     "type": "git",
