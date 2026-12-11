@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Wallpaper">
+  <defs>
+    <linearGradient id="btIconTile" x1="5" y1="4" x2="31" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e789ab"/>
+      <stop offset="0.55" stop-color="#9b74d8"/>
+      <stop offset="1" stop-color="#5fc9bd"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#btIconTile)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7.6" y="9.4" width="20.8" height="17.2" rx="3.4"/>
+    <circle cx="23.6" cy="15" r="1.9"/>
+    <path d="M9.6 23.6 14.9 18.3a1.7 1.7 0 0 1 2.4 0l4.6 4.3"/>
+    <path d="M19.4 23.9 23.1 20.2a1.7 1.7 0 0 1 2.4 0l3 2.9"/>
+  </g>
+</svg>

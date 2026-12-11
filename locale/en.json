@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Beauty wallpaper",
+    "description": "Puts a picture behind the main session window. Use one of the four built-in animated scenes, or import your own JPG/PNG/WebP/animated GIF; Settings > Wallpaper switches them and sets how strongly the picture shows through the interface. Pictures stay in this browser (no upload). The same page uninstalls the plugin and deletes those pictures in one click.",
+    "detail": "docs/DETAIL.md"
+  }
+}

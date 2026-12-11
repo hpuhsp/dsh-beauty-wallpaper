@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A dusk cherry-blossom wallpaper showing through a translucent session window with chat content on top">
+  <defs>
+    <linearGradient id="btWSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1220"/>
+      <stop offset="100%" stop-color="#7a3050"/>
+    </linearGradient>
+    <radialGradient id="btWGlow">
+      <stop offset="0%" stop-color="#ff9dbe" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff9dbe" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="btWPanel">
+      <rect x="36" y="30" width="568" height="240" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="640" height="300" fill="url(#btWSky)"/>
+  <circle cx="210" cy="120" r="150" fill="url(#btWGlow)"/>
+  <circle cx="210" cy="120" r="52" fill="#ff9dbe" fill-opacity="0.2"/>
+
+  <path d="M-8 50 C100 84 200 72 320 14" fill="none" stroke="#3b1d2c" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="96" cy="76" r="8" fill="#ffc6d8"/><circle cx="96" cy="76" r="3.4" fill="#ff9dbe" opacity="0.8"/>
+  <circle cx="168" cy="84" r="6" fill="#ffc6d8"/><circle cx="168" cy="84" r="2.5" fill="#ff9dbe" opacity="0.8"/>
+  <circle cx="248" cy="62" r="9" fill="#ffc6d8"/><circle cx="248" cy="62" r="3.8" fill="#ff9dbe" opacity="0.8"/>
+
+  <ellipse cx="70" cy="120" rx="3" ry="5" fill="#ffc6d8"/>
+  <ellipse cx="300" cy="90" rx="3" ry="5" fill="#ffc6d8"/>
+  <ellipse cx="360" cy="52" rx="2.5" ry="4" fill="#ffc6d8"/>
+  <ellipse cx="520" cy="26" rx="3" ry="5" fill="#ffc6d8"/>
+
+  <path d="M0 226 C110 210 210 232 320 220 C430 208 540 230 640 216 L640 300 L0 300 Z" fill="#150a12" opacity="0.8"/>
+  <path d="M0 256 C120 244 240 262 360 250 C480 238 570 258 640 248 L640 300 L0 300 Z" fill="#0e050b"/>
+
+  <g clip-path="url(#btWPanel)">
+    <rect x="36" y="30" width="568" height="240" fill="#ffffff" fill-opacity="0.62"/>
+    <rect x="36" y="30" width="150" height="240" fill="#ffffff" fill-opacity="0.16"/>
+    <rect x="186" y="30" width="1" height="240" fill="#8b7a86" fill-opacity="0.28"/>
+
+    <circle cx="66" cy="58" r="9" fill="#b0356a" fill-opacity="0.85"/>
+    <rect x="84" y="52" width="76" height="7" rx="3.5" fill="#5b4a56" fill-opacity="0.55"/>
+    <rect x="84" y="66" width="52" height="5" rx="2.5" fill="#5b4a56" fill-opacity="0.32"/>
+    <rect x="56" y="92" width="110" height="6" rx="3" fill="#5b4a56" fill-opacity="0.28"/>
+    <rect x="56" y="106" width="86" height="6" rx="3" fill="#5b4a56" fill-opacity="0.22"/>
+    <rect x="56" y="128" width="120" height="6" rx="3" fill="#5b4a56" fill-opacity="0.28"/>
+    <rect x="56" y="142" width="96" height="6" rx="3" fill="#5b4a56" fill-opacity="0.22"/>
+    <rect x="56" y="164" width="64" height="20" rx="10" fill="#b0356a" fill-opacity="0.8"/>
+
+    <rect x="206" y="48" width="230" height="8" rx="4" fill="#4a3a46" fill-opacity="0.42"/>
+    <rect x="206" y="66" width="196" height="8" rx="4" fill="#4a3a46" fill-opacity="0.3"/>
+    <rect x="206" y="84" width="212" height="8" rx="4" fill="#4a3a46" fill-opacity="0.3"/>
+    <rect x="206" y="112" width="168" height="8" rx="4" fill="#4a3a46" fill-opacity="0.42"/>
+    <rect x="206" y="130" width="204" height="8" rx="4" fill="#4a3a46" fill-opacity="0.3"/>
+    <rect x="206" y="148" width="140" height="8" rx="4" fill="#4a3a46" fill-opacity="0.3"/>
+
+    <rect x="206" y="212" width="300" height="32" rx="16" fill="#ffffff" fill-opacity="0.5" stroke="#8b7a86" stroke-opacity="0.28"/>
+    <rect x="222" y="226" width="120" height="7" rx="3.5" fill="#4a3a46" fill-opacity="0.3"/>
+    <circle cx="492" cy="228" r="9" fill="#b0356a" fill-opacity="0.9"/>
+
+    <rect x="560" y="52" width="30" height="22" rx="6" fill="#ffffff" fill-opacity="0.4"/>
+    <rect x="560" y="82" width="30" height="22" rx="6" fill="#ffffff" fill-opacity="0.4"/>
+    <rect x="560" y="112" width="30" height="22" rx="6" fill="#ffffff" fill-opacity="0.4"/>
+  </g>
+  <rect x="36" y="30" width="568" height="240" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.5"/>
+</svg>

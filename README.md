@@ -1,0 +1,72 @@
+# DSH 壁纸主题 / Beauty Wallpaper
+
+为 [DeepSeek Harness](https://github.com/deepseek-ai) Web 界面提供**只在主会话区**显示的窗口壁纸：四套内置动态场景，或你自己的图片 / 动图 GIF；一条滑杆控制界面压在壁纸上的罩层浓度。
+
+![壁纸示意](docs/preview.svg)
+
+## 功能
+
+- **主会话区壁纸**：图片铺在 `body` 上，外层 frame 底色被清掉，侧边栏保持自己的不透明底色 —— 壁纸只出现在会话区。
+- **四套内置动态场景**（纯风景、无人物，SMIL 动画、无限循环）：
+  - 樱吹雪 · 暮色樱枝与飘落花瓣
+  - 霓虹夜色 · 双层城市天际线与脉冲霓虹
+  - 海风晨光 · 日出光晕与层叠海浪
+  - 月下静夜 · 满月、星子与山脊剪影
+- **导入自己的图片**：JPG / PNG / WebP / **动图 GIF**，存进本机 IndexedDB，不上传；可单张删除。
+- **罩层控制**：「显示罩层」开关 + 0–100% 浓度滑杆，是唯一决定观感的控制项。
+- **一键卸载**：设置页底部「一键卸载」，点两次确认后清空壁纸数据并从 profile 移除插件；当前连接没有插件管理权限时不会误删图片。
+- **主题跟随**：导航图标用 `currentColor` 绘制，浅色 / 深色主题自动跟随。
+
+## 安装
+
+已安装 DSH 的前提下，二选一：
+
+**命令行**
+
+```bash
+dsh plugin install git@github.com:hpuhsp/<repo>.git
+```
+
+**图形界面**
+
+下载本仓库，打开 DSH 的 **设置 → 插件 → 添加本地插件**，选择仓库根目录（含 `package.json` 的那一层）。
+
+安装后重启或新建会话，在 **设置 → 壁纸** 中挑选壁纸。
+
+## 使用
+
+1. **设置 → 壁纸**，点任意卡片切换壁纸；「无壁纸」恢复默认外观。
+2. **添加图片** 导入本地文件，导入后自动应用第一张。
+3. 「显示罩层」+ 滑杆调整界面压住壁纸的程度：数值越高文字越清楚、画面越淡。
+4. 「一键卸载」删除插件与已保存的图片。
+
+## 实现要点
+
+- 壁纸是 `body` 的一层 `background-image`（`background-attachment: fixed`），罩层是它的上层 `linear-gradient`。
+- 外壳的 frame 默认用 `--dsw-specific-sidebar-fill` 画满整窗，因此插件用 `[class$="_frame"]` / `[class*="_frame "]` 清掉它的底色（类名由 CSS module 生成，后缀 `_frame` 稳定），并把 `--dsw-alias-bg-base` 置为透明。
+- 侧边栏不参与壁纸：它的 `--dsw-specific-sidebar-fill` 保持原值，因此仍是实心。
+- 全部逻辑在 `client.js`（浏览器端），`index.js` 只是让 bundle 有一个可挂载的 Host 行。
+
+## 限制
+
+- **不包含真人素材**。插件只提供原创矢量场景，真人照片 / 动图需要你自己导入，并自行确认素材授权。
+- **不支持视频与 Live2D**：DSH 没有视频背景层，`shell.overlay` 又在所有列之上，无法把 `<video>` 放到窗口后面。GIF / 动画 WebP 是目前唯一能真正铺在窗口后的动态形式。
+- 壁纸只覆盖主会话区；设置弹窗、右侧面板等自有不透明表面的区域不显示壁纸。
+
+## 目录
+
+```
+package.json          bundle 清单（dsh.bundle.patch + dsh.client）
+cordis.patch.yml      插入 beauty-themes 钩子行
+index.js              Host 侧空实现
+client.js             全部功能：场景、壁纸、导入、设置页、图标、卸载
+locale/en.json        插件条目元信息（英文）
+locale/zh.json        插件条目元信息（中文）
+icon.svg              插件列表图标
+docs/DETAIL.md        插件详情页图片说明
+docs/preview.svg      详情页示意图
+```
+
+## 许可证
+
+MIT
