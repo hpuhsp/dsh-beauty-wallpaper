@@ -15,14 +15,14 @@
  * switch and its opacity slider. A second switch uninstalls the plugin.
  */
 window.__ModuleLoader__.load({
-  id: '@local/beauty-themes',
+  id: 'dsh-beauty-wallpaper',
   factory(require) {
     'use strict'
     const React = require('react')
     const h = React.createElement
 
     const NS = 'beauty-themes'
-    const PACKAGE_NAME = '@local/beauty-themes'
+    const PACKAGE_NAME = 'dsh-beauty-wallpaper'
     const LS_KEY = 'dsh.beauty-wallpaper.v1'
     const DB_NAME = 'dsh-beauty-wallpapers'
     const DB_STORE = 'items'

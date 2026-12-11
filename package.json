@@ -1,7 +1,6 @@
 {
-  "name": "@local/beauty-themes",
+  "name": "dsh-beauty-wallpaper",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "Puts a picture behind the main session window: four built-in animated scenes plus your own images or GIFs, with one veil control.",
   "license": "MIT",

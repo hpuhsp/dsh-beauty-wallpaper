@@ -19,19 +19,35 @@
 
 ## 安装
 
-已安装 DSH 的前提下，二选一：
+包名 `dsh-beauty-wallpaper`，支持三种安装方式。
 
-**命令行**
+**npm registry**
+
+```bash
+dsh plugin install dsh-beauty-wallpaper
+```
+
+**Git 仓库**
 
 ```bash
 dsh plugin install git@github.com:hpuhsp/dsh-beauty-wallpaper.git
 ```
 
-**图形界面**
+**本地目录**
 
 下载本仓库，打开 DSH 的 **设置 → 插件 → 添加本地插件**，选择仓库根目录（含 `package.json` 的那一层）。
 
 安装后重启或新建会话，在 **设置 → 壁纸** 中挑选壁纸。
+
+## 发布
+
+包已按公开包整理好（`name` 为 `dsh-beauty-wallpaper`，`private` 已移除，`files` 只打包运行所需文件）：
+
+```bash
+npm publish
+```
+
+推 Git 分支同样可以分享：插件仓库根目录就是包根目录，`dsh plugin install <git 地址>` 可直接装。
 
 ## 使用
 
