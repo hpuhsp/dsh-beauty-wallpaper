@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Four switchable illustrated theme skins with animated portrait artwork for the DSH Web UI.",
+  "description": "Puts a picture behind the main session window: four built-in animated scenes plus your own images or GIFs, with one veil control.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hpuhsp/dsh-beauty-wallpaper.git"
+  },
+  "homepage": "https://github.com/hpuhsp/dsh-beauty-wallpaper#readme",
+  "keywords": ["dsh", "dsh-plugin", "wallpaper", "theme"],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

@@ -24,7 +24,7 @@
 **命令行**
 
 ```bash
-dsh plugin install git@github.com:hpuhsp/<repo>.git
+dsh plugin install git@github.com:hpuhsp/dsh-beauty-wallpaper.git
 ```
 
 **图形界面**
