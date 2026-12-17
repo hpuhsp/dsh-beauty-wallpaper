@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Window scenery",
-    "description": "Puts a picture behind the main session window. Use one of the five built-in animated scenes, or import your own JPG/PNG/WebP/animated GIF; Settings > Wallpaper switches them, and one veil switch plus its slider decide how much interface covers the picture. Pictures stay in this browser (no upload). The same page uninstalls the plugin and deletes those pictures.",
+    "description": "Give your DSH session window a view of its own. Five hand-built animated scenes — Sakura drift, Neon night, Sea breeze, Moonlit hush, Winter pines — or your own photo or animated GIF. The picture stays inside the session area, the sidebar stays crisp, and one veil slider keeps text comfortable. Pictures stay on your computer.",
     "detail": "docs/DETAIL.md"
   }
 }
